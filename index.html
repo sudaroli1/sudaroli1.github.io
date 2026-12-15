@@ -1,558 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Sudaroli Dhananjeyan — AI Researcher & Educator</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudaroli Dhananjeyan, PhD | AI Security Researcher</title>
+<meta name="description" content="Sudaroli Dhananjeyan, PhD: AI security researcher studying detection reliability, AI supply-chain security and evaluation validity.">
+<meta property="og:title" content="Sudaroli Dhananjeyan, PhD | AI Security Researcher">
+<meta property="og:description" content="Research on how security and AI-safety tools fail without anyone noticing: detection reliability, AI supply-chain security and evaluation validity.">
+<meta property="og:image" content="https://sudaroli1.github.io/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16202e; --ink-2:#3b4757; --muted:#667385; --line:#e3e6ea;
+  --bg:#fbfaf7; --card:#ffffff; --accent:#1f5f8b; --accent-soft:#e8f0f6;
+  --warm:#a4532a; --warm-soft:#f6ece5; --ok:#2e6b48; --ok-soft:#e6f1ea;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{color:var(--ink-2);font-size:14.5px;font-weight:500}
+nav ul a:hover{color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}
+.role{font-size:18px;color:var(--ink-2);margin-bottom:20px}
+.lede{font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink);margin-bottom:24px;max-width:640px}
+.hero p.bio{color:var(--ink-2);max-width:640px;margin-bottom:24px;text-align:justify}
+.photo{width:240px;height:300px;object-fit:cover;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(22,32,46,.12)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:6px;font-size:14.5px;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#174a6c;color:#fff}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px;max-width:700px}
+h3{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.35;margin-bottom:6px}
+
+/* news */
+.news{list-style:none;display:grid;gap:12px}
+.news li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.news li:last-child{border-bottom:0}
+.news time{font-size:13.5px;font-weight:600;color:var(--muted);padding-top:2px}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.theme .num{font-family:var(--serif);font-size:14px;color:var(--warm);font-weight:600;margin-bottom:6px}
+.theme p{color:var(--ink-2);font-size:15.5px}
+.theme ul{margin-top:12px;padding-left:18px;color:var(--ink-2);font-size:15px}
+.theme li{margin-bottom:4px}
+
+/* flagship */
+.flag{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:8px}
+.paper{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:20px 22px}
+.paper .q{font-size:14.5px;color:var(--ink-2);margin:6px 0 10px}
+.paper .find{font-size:15px}
+.metric{font-weight:600;color:var(--accent)}
+.arrow{font-size:13px;color:var(--muted);margin-top:24px;text-align:center}
+
+/* pubs */
+.pubgroup{margin-bottom:32px}
+.pubgroup h3{font-family:var(--sans);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:14px}
+.pub{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.pub .t{font-weight:600;color:var(--ink)}
+.pub .m{color:var(--ink-2);font-size:15px}
+.pub .m em{font-style:italic}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.rev{background:var(--accent-soft);color:var(--accent)}
+.tag.acc{background:var(--ok-soft);color:var(--ok)}
+.tag.mr{background:var(--warm-soft);color:var(--warm)}
+.tag.pub{background:#eef0f3;color:var(--ink-2)}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* two-col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.box p{color:var(--ink-2);font-size:15.5px;text-align:justify}
+.box .label{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--warm);font-weight:600;margin-bottom:6px}
+
+/* timeline */
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .when{font-size:14px;color:var(--muted);font-weight:500}
+.tl .what{font-weight:600}
+.tl .where{color:var(--ink-2);font-size:15px}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols h3{font-family:var(--sans);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:10px}
+.cols ul{list-style:none;color:var(--ink-2);font-size:15px}
+.cols li{padding:6px 0;border-top:1px solid var(--line)}
+
+.contact{text-align:center}
+.contact .links{justify-content:center;margin-top:18px}
+footer{padding:28px 0;color:var(--muted);font-size:13.5px;text-align:center}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .photo{width:170px;height:210px;order:-1}
+  h1{font-size:36px}
+  .lede{font-size:19px}
+  .themes,.flag,.two,.cols{grid-template-columns:1fr}
+  nav ul{display:none}
+  .tl li,.news li{grid-template-columns:1fr;gap:2px}
+  .pub{grid-template-columns:1fr}
+  .hero p.bio,.box p{text-align:left}
+}
+@media print{nav{display:none}section,.hero{padding:24px 0}}
+
+/* ---- creative layer ---- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% 20%,#1d3a57 0%,#0f1d2e 55%,#0b1522 100%);color:#e9eef4;border-bottom:0;padding:84px 0 72px}
+.hero .motif{position:absolute;top:0;bottom:0;right:0;width:46%;height:100%;opacity:.9;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{color:#e39a5f}
+.hero h1{color:#fff;font-size:52px}
+.hero .role{color:#b9c7d6}
+.hero .lede{color:#fff;font-size:23px}
+.hero .lede mark{background:none;color:#f2b583;font-style:italic}
+.hero p.bio{color:#c9d4df}
+.hero .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#e9eef4}
+.hero .btn:hover{border-color:#f2b583;color:#f2b583}
+.hero .btn.primary{background:#e39a5f;border-color:#e39a5f;color:#1a1208}
+.hero .btn.primary:hover{background:#f2b583;color:#1a1208}
+.photo-frame{position:relative}
+.photo-frame::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1.5px solid rgba(227,154,95,.7);border-radius:8px}
+.photo{position:relative;border:3px solid rgba(255,255,255,.9)}
+.stats{background:#0b1522;color:#e9eef4;border-top:1px solid rgba(255,255,255,.08)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid rgba(255,255,255,.1)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--serif);font-size:38px;font-weight:600;color:#f2b583;line-height:1.1}
+.stat span{font-size:14px;color:#b9c7d6}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:600;margin-bottom:6px}
+.theme{border-top:3px solid var(--accent);transition:transform .2s,box-shadow .2s}
+.theme:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,32,46,.08)}
+.theme.t2{border-top-color:var(--warm)}
+.theme.t3{border-top-color:var(--ok)}
+.theme .ico{width:40px;height:40px;margin-bottom:12px}
+.pipeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.pipeline::before{content:"";position:absolute;top:22px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm),var(--ok))}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:56px 18px 18px;margin-top:0}
+.step .dot{position:absolute;top:8px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:600;display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 5px var(--bg)}
+.step .stage{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;position:absolute;top:14px;left:58px}
+.step h3{font-size:18.5px}
+.step .q{font-size:14.5px;color:var(--ink-2);margin:4px 0 10px;font-style:italic}
+.step .find{font-size:14.5px;color:var(--ink-2)}
+.step.s4 .dot{background:var(--ok)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.theme{transition:none}}
+@media (max-width:860px){
+  .hero{padding:56px 0 48px}.hero h1{font-size:38px}
+  .stats .wrap{grid-template-columns:1fr 1fr}.stat{border-left:0;padding:18px 0}
+  .pipeline{grid-template-columns:1fr}.pipeline::before{display:none}
+  .photo-frame{width:170px;order:-1}
+  .hero .motif{display:none}
+}
+@media print{.hero,.stats{background:#fff;color:#000}.motif{display:none}.fade{opacity:1;transform:none}}
+
+.projects{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,32,46,.08)}
+.proj h3{font-size:17px;margin:0}
+.proj p{font-size:14px;color:var(--ink-2);flex:1}
+.proj .tag{align-self:flex-start;white-space:normal}
+.ptag{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.proj.p1{border-top:3px solid var(--accent)}
+.proj.p3{border-top:3px solid var(--ok)}.proj.p3 .ptag{color:var(--ok)}
+.proj.p4{border-top:3px solid #6b5ba8}.proj.p4 .ptag{color:#6b5ba8}
+.pipeline.p3col{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.projects{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.projects,.pipeline.p3col{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="nav">
-    <span class="nav-name">SD</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Sudaroli Dhananjeyan</a>
+    <ul>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#impact">Disclosure &amp; Patent</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-  </nav>
+  </div>
+</nav>
 
-  <!-- HERO -->
-  <header class="hero" id="about">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">Associate Professor · Ph.D. · Bengaluru, India</p>
-        <h1 class="hero-name">Sudaroli<br/><em>Dhananjeyan</em></h1>
-        <p class="hero-tagline">Building AI that explains itself — in wireless networks, multimodal signals, and beyond.</p>
-        <p class="hero-bio">
-          I am an Associate Professor in the Department of Computer Science &amp; Engineering at T John Institute of Technology, Bengaluru. My research sits at the intersection of <strong>trustworthy AI</strong>, <strong>wireless network security</strong>, and <strong>multimodal learning</strong> — with a unifying ambition: AI systems that operate autonomously, generalise robustly, and can articulate <em>why</em> they decided what they decided.
-        </p>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num">19+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">10+</span>
-            <span class="stat-label">Publications</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">0.94</span>
-            <span class="stat-label">ROC-AUC (latest model)</span>
-          </div>
-        </div>
-        <div class="hero-links">
-          <a href="https://orcid.org/0000-0001-8270-6223" target="_blank" class="btn btn-primary">ORCID Profile</a>
-          <a href="https://github.com/sudaroli1" target="_blank" class="btn btn-ghost">GitHub</a>
-          <a href="cv.html" class="btn btn-ghost">View CV</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="signal-art" aria-hidden="true">
-          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-            <!-- Concentric arcs suggesting wireless signals / neural network -->
-            <defs>
-              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#6C63FF;stop-opacity:0.8"/>
-                <stop offset="100%" style="stop-color:#00C2FF;stop-opacity:0.3"/>
-              </linearGradient>
-            </defs>
-            <circle cx="200" cy="200" r="30" fill="#6C63FF" opacity="0.9"/>
-            <circle cx="200" cy="200" r="60" fill="none" stroke="url(#arcGrad)" stroke-width="1.5" opacity="0.7"/>
-            <circle cx="200" cy="200" r="95" fill="none" stroke="url(#arcGrad)" stroke-width="1.2" opacity="0.55"/>
-            <circle cx="200" cy="200" r="135" fill="none" stroke="url(#arcGrad)" stroke-width="1" opacity="0.4"/>
-            <circle cx="200" cy="200" r="180" fill="none" stroke="url(#arcGrad)" stroke-width="0.8" opacity="0.25"/>
-            <!-- Node dots -->
-            <circle cx="295" cy="200" r="5" fill="#00C2FF" opacity="0.9"/>
-            <circle cx="105" cy="200" r="5" fill="#00C2FF" opacity="0.9"/>
-            <circle cx="200" cy="295" r="5" fill="#00C2FF" opacity="0.9"/>
-            <circle cx="200" cy="105" r="5" fill="#00C2FF" opacity="0.9"/>
-            <circle cx="268" cy="132" r="4" fill="#6C63FF" opacity="0.7"/>
-            <circle cx="132" cy="268" r="4" fill="#6C63FF" opacity="0.7"/>
-            <circle cx="268" cy="268" r="4" fill="#6C63FF" opacity="0.7"/>
-            <circle cx="132" cy="132" r="4" fill="#6C63FF" opacity="0.7"/>
-            <!-- Connecting lines -->
-            <line x1="200" y1="200" x2="295" y2="200" stroke="#00C2FF" stroke-width="0.8" opacity="0.4"/>
-            <line x1="200" y1="200" x2="105" y2="200" stroke="#00C2FF" stroke-width="0.8" opacity="0.4"/>
-            <line x1="200" y1="200" x2="200" y2="295" stroke="#00C2FF" stroke-width="0.8" opacity="0.4"/>
-            <line x1="200" y1="200" x2="200" y2="105" stroke="#00C2FF" stroke-width="0.8" opacity="0.4"/>
-            <line x1="200" y1="200" x2="268" y2="132" stroke="#6C63FF" stroke-width="0.6" opacity="0.35"/>
-            <line x1="200" y1="200" x2="132" y2="268" stroke="#6C63FF" stroke-width="0.6" opacity="0.35"/>
-            <line x1="200" y1="200" x2="268" y2="268" stroke="#6C63FF" stroke-width="0.6" opacity="0.35"/>
-            <line x1="200" y1="200" x2="132" y2="132" stroke="#6C63FF" stroke-width="0.6" opacity="0.35"/>
-          </svg>
-        </div>
+<header class="hero" id="top">
+  <svg class="motif" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="10.0" y="383.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="10.0" y="348.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="10.0" y="379.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="10.0" y="357.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="10.0" y="277.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="10.0" y="207.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="21.4" y="360.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="21.4" y="37.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="21.4" y="425.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="21.4" y="278.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="21.4" y="26.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="21.4" y="45.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="21.4" y="121.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="32.7" y="157.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="32.7" y="102.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="32.7" y="143.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="32.7" y="55.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="32.7" y="190.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="32.7" y="411.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="44.1" y="152.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="44.1" y="141.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="44.1" y="341.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="44.1" y="375.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="44.1" y="422.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="55.5" y="109.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="55.5" y="42.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="55.5" y="317.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="66.8" y="284.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="66.8" y="133.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="66.8" y="159.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="66.8" y="338.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="66.8" y="123.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="66.8" y="45.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="66.8" y="94.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="78.2" y="233.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="78.2" y="343.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="78.2" y="181.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="78.2" y="435.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="78.2" y="383.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="78.2" y="269.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="89.5" y="108.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="89.5" y="378.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="89.5" y="62.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="100.9" y="205.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="100.9" y="276.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="100.9" y="182.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="100.9" y="107.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="112.3" y="272.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="112.3" y="210.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="112.3" y="223.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="123.6" y="96.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="123.6" y="401.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="123.6" y="124.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="123.6" y="330.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="123.6" y="102.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="123.6" y="390.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="135.0" y="39.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="135.0" y="235.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="135.0" y="330.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="135.0" y="196.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="135.0" y="226.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="135.0" y="410.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="146.4" y="115.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="146.4" y="378.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="146.4" y="137.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="146.4" y="105.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="157.7" y="192.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="157.7" y="39.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="157.7" y="243.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="157.7" y="58.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="157.7" y="209.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="169.1" y="310.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="169.1" y="78.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="169.1" y="27.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="169.1" y="314.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="169.1" y="28.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="169.1" y="222.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="169.1" y="153.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="169.1" y="51.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="180.5" y="38.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="180.5" y="329.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="180.5" y="424.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="180.5" y="55.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="180.5" y="52.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="180.5" y="416.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="180.5" y="230.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="180.5" y="298.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="191.8" y="275.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="191.8" y="288.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="191.8" y="389.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="203.2" y="412.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="203.2" y="212.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="203.2" y="247.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="203.2" y="236.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="203.2" y="56.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="203.2" y="422.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="214.5" y="297.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="214.5" y="396.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="214.5" y="80.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="214.5" y="237.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="214.5" y="163.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="214.5" y="229.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="214.5" y="190.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="225.9" y="201.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="225.9" y="404.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="225.9" y="181.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="225.9" y="152.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="225.9" y="228.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="225.9" y="376.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="225.9" y="419.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="225.9" y="91.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="237.3" y="408.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="237.3" y="180.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="237.3" y="302.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="237.3" y="373.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="237.3" y="154.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="248.6" y="386.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="248.6" y="317.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="248.6" y="149.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="248.6" y="28.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="248.6" y="211.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="260.0" y="119.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="260.0" y="39.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="260.0" y="207.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="260.0" y="295.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="260.0" y="422.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="271.4" y="366.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="271.4" y="320.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="271.4" y="244.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="271.4" y="115.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="282.7" y="312.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="282.7" y="278.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="282.7" y="185.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="282.7" y="400.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="282.7" y="411.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="282.7" y="74.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="282.7" y="282.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="294.1" y="251.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="294.1" y="231.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="294.1" y="164.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="294.1" y="432.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="294.1" y="383.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="294.1" y="408.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="305.5" y="398.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="305.5" y="430.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="305.5" y="352.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="305.5" y="402.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.25"/><rect x="316.8" y="232.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="316.8" y="163.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="316.8" y="135.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="316.8" y="111.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="316.8" y="200.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="328.2" y="160.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="328.2" y="79.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="328.2" y="236.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="328.2" y="372.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="328.2" y="417.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="328.2" y="418.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="328.2" y="113.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="339.5" y="369.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="339.5" y="89.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="339.5" y="401.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="339.5" y="301.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="339.5" y="385.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="350.9" y="377.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="350.9" y="240.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="350.9" y="104.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="350.9" y="231.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="350.9" y="31.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="362.3" y="405.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="362.3" y="435.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="362.3" y="59.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="362.3" y="410.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="362.3" y="406.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="362.3" y="189.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="362.3" y="227.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="373.6" y="240.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="373.6" y="196.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="373.6" y="129.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="373.6" y="430.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="373.6" y="85.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="373.6" y="139.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="385.0" y="280.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="385.0" y="327.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="385.0" y="234.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="385.0" y="103.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="396.4" y="29.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="396.4" y="366.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="396.4" y="246.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="396.4" y="244.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="396.4" y="110.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="396.4" y="266.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="407.7" y="283.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="407.7" y="96.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="407.7" y="394.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="407.7" y="346.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="407.7" y="60.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="407.7" y="75.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="407.7" y="182.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="407.7" y="415.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.20"/><rect x="419.1" y="72.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="419.1" y="307.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.10"/><rect x="419.1" y="104.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.22"/><rect x="419.1" y="402.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="419.1" y="68.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="419.1" y="338.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="419.1" y="308.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="419.1" y="49.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="430.5" y="340.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="430.5" y="400.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="430.5" y="99.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="441.8" y="372.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.28"/><rect x="441.8" y="409.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="441.8" y="46.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="441.8" y="214.1" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="453.2" y="184.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="453.2" y="168.9" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="453.2" y="176.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="453.2" y="37.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="453.2" y="191.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="464.5" y="190.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="464.5" y="89.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="464.5" y="26.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.26"/><rect x="464.5" y="356.7" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="464.5" y="381.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="475.9" y="259.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="475.9" y="265.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="475.9" y="340.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.15"/><rect x="475.9" y="68.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.23"/><rect x="475.9" y="87.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="475.9" y="76.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="487.3" y="311.8" width="5" height="1.6" fill="#7fb3d9" opacity="0.24"/><rect x="487.3" y="341.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="487.3" y="323.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.11"/><rect x="487.3" y="163.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.18"/><rect x="487.3" y="24.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.16"/><rect x="487.3" y="288.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.21"/><rect x="487.3" y="117.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.27"/><rect x="498.6" y="145.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="498.6" y="190.6" width="5" height="1.6" fill="#7fb3d9" opacity="0.13"/><rect x="498.6" y="52.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><rect x="498.6" y="229.0" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="498.6" y="70.2" width="5" height="1.6" fill="#7fb3d9" opacity="0.17"/><rect x="498.6" y="261.5" width="5" height="1.6" fill="#7fb3d9" opacity="0.12"/><rect x="498.6" y="65.4" width="5" height="1.6" fill="#7fb3d9" opacity="0.14"/><rect x="498.6" y="206.3" width="5" height="1.6" fill="#7fb3d9" opacity="0.19"/><path d="M30.0,420.0 L70.2,420.0 L70.2,403.8 L102.3,403.8 L102.3,383.1 L139.0,383.1 L139.0,359.8 L180.5,359.8 L180.5,337.6 L218.8,337.6 L218.8,312.2 L262.1,312.2 L262.1,283.1 L296.3,283.1 L338.0,283.1 L338.0,258.7 L372.8,258.7 L372.8,238.7 L407.2,238.7 L407.2,215.3 L443.0,215.3 L443.0,186.3 L481.6,186.3 L481.6,169.9 L521.9,169.9 L521.9,145.1" fill="none" stroke="#e39a5f" stroke-width="2" opacity=".55"/><circle cx="70.2" cy="403.8" r="3" fill="#e39a5f" opacity=".7"/><circle cx="139.0" cy="359.8" r="3" fill="#e39a5f" opacity=".7"/><circle cx="218.8" cy="312.2" r="3" fill="#e39a5f" opacity=".7"/><circle cx="338.0" cy="283.1" r="3" fill="#e39a5f" opacity=".7"/><circle cx="407.2" cy="238.7" r="3" fill="#e39a5f" opacity=".7"/><circle cx="481.6" cy="186.3" r="3" fill="#e39a5f" opacity=".7"/></svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">AI Security Research · Bengaluru, India</p>
+      <h1>Sudaroli Dhananjeyan, PhD</h1>
+      <p class="role">Research Collaborator, B-Side Labs · Red-Team Researcher, AI Safety Camp 2027</p>
+      <p class="lede">I study how AI systems, and the tools meant to keep them safe, <mark>fail without anyone noticing</mark>: hidden backdoors and loyalties, evaluations that can be gamed, and defences that quietly stop working.</p>
+      <p class="bio">My AI security research asks whether we can trust the models and safety tools we deploy: I audit the open-source supply chain of AI-safety classifiers and show how they can be backdoored while still passing standard evaluations, and I red-team models for hidden, serve-time loyalties. I study evaluation validity: when LLM-as-judge scores, interpretability scores and benchmark metrics can be trusted. And I measure how security detection itself degrades, showing that public detection rules accumulate exclusions that attackers can read and exploit. I hold a PhD in Computer Science and Engineering from VIT (2025) and bring over 20 years of experience across research, enterprise security, teaching and industry.</p>
+      <div class="links">
+        <a class="btn primary" href="Sudaroli_Dhananjeyan_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn" href="mailto:oli.sudar@gmail.com">Email</a>
+        <a class="btn" href="https://orcid.org/0000-0001-8270-6223" target="_blank" rel="noopener">ORCID</a>
+        <a class="btn" href="https://github.com/sudaroli1" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sudaroli-dhananjeyan/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-  </header>
+    <div class="photo-frame"><img class="photo" src="photo.jpg" alt="Portrait of Sudaroli Dhananjeyan"></div>
+  </div>
+</header>
 
-  <!-- RESEARCH INTERESTS -->
-  <section class="section" id="research">
-    <div class="container">
-      <p class="section-eyebrow">Research</p>
-      <h2 class="section-title">What I Work On</h2>
-      <p class="section-intro">Two interconnected threads — intelligent network security and trustworthy multimodal AI — with a shared question: can machines be both capable <em>and</em> accountable?</p>
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>1,003</b><span>open AI-safety classifier repositories audited</span></div>
+    <div class="stat"><b>6</b><span>journal papers in 2026, published or under review</span></div>
+    <div class="stat"><b>8,234</b><span>detection-rule revisions analysed across 9 years</span></div>
+    <div class="stat"><b>2</b><span>shipping rules patched after coordinated disclosure</span></div>
+  </div>
+</div>
 
-      <div class="research-grid">
-        <div class="research-card primary">
-          <span class="card-tag">Primary Thread</span>
-          <h3>Wireless Intrusion Detection Systems</h3>
-          <p>My doctoral dissertation built increasingly capable WIDS by integrating LASSO-hybrid feature selection, human-expert rule fusion, automated ensemble methods with synthetic sample generation, and adversarial robustness evaluation against EJSMA+DDPG attacks. The core contribution: a framework that reduces false alarms through knowledge integration while staying deployable via decentralised training.</p>
-          <div class="card-links">
-            <a href="https://github.com/sudaroli1/Feature-Reduction-AWID-" target="_blank" class="code-link">↗ GitHub: AWID Feature Reduction</a>
-          </div>
-        </div>
+<section id="news">
+  <div class="wrap">
+    <h2>Recent news</h2>
+    <p class="sub">Selected updates from the past few months.</p>
+    <ul class="news">
+      <li><time>Dec 2026</time><span>Coordinated disclosure to <strong>SigmaHQ</strong>: the maintainers confirmed and patched a detection logic gap in two shipping rules.</span></li>
+      <li><time>Dec 2026</time><span>Selected as <strong>Red-Team Researcher</strong> for AI Safety Camp 2027, Project 14: Cross-Channel Detection of Serve-Time Secret Loyalties (Jan–Apr 2027).</span></li>
+      <li><time>Dec 2026</time><span><em>The Exclusion Ratchet</em> moves to minor revision (third round) at <strong>Computers &amp; Security</strong>.</span></li>
+      <li><time>Dec 2026</time><span>Workshop, “How to Identify and Verify AI Deepfakes”, CoLoG Africa.</span></li>
+      <li><time>Oct 2026</time><span>Paper on explainable multimodal deception detection published in <strong>IEEE Access</strong> (<a href="https://doi.org/10.1109/ACCESS.2026.3739096" target="_blank" rel="noopener">DOI</a>).</span></li>
+      <li><time>Oct 2026</time><span>Named inventor on an Indian patent application filed by <strong>IIT Madras</strong>.</span></li>
+      
+      <li><time>Jul 2026</time><span>Joined <strong>B-Side Labs</strong> as Research Collaborator, working on LLM-as-judge evaluation validity.</span></li>
+    </ul>
+  </div>
+</section>
 
-        <div class="research-card primary">
-          <span class="card-tag">Current Work</span>
-          <h3>Trustworthy Multimodal Deception Detection</h3>
-          <p>A framework fusing audio, video, text, and EEG through a human behaviour concept bottleneck and causal-inspired cross-modal attention. Achieves <strong>ROC-AUC 0.94±0.008</strong> on RLDD+EEG benchmark, outperforming MulT by 7 points. Human-model agreement κ=0.61 vs. SHAP baseline κ=0.34.</p>
-          <p class="under-review">Under review: <em>The Visual Computer</em>, Springer (Major Revision)</p>
-          <div class="card-links">
-            <a href="https://github.com/sudaroli1/Deception-Detection" target="_blank" class="code-link">↗ GitHub: Deception Detection</a>
-          </div>
-        </div>
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="sub">Three connected questions about whether the systems we use to keep AI and infrastructure safe actually do what we think they do.</p>
 
-        <div class="research-card secondary">
-          <span class="card-tag">Applied Research</span>
-          <h3>Self-Supervised Autism Diagnosis</h3>
-          <p>Self-supervised learning strategy using unlabelled video of typical behaviours + small labelled autism corpus. Three proxy tasks guide the model, including a repeated-behaviour detection proxy for recognising recurring stereotypical patterns.</p>
-          <div class="card-links">
-            <a href="https://github.com/sudaroli1/Autism-Diagnosis" target="_blank" class="code-link">↗ GitHub: Autism Diagnosis</a>
-          </div>
-        </div>
-
-        <div class="research-card secondary">
-          <span class="card-tag">Applied Research</span>
-          <h3>Cultural Heritage Image Inpainting</h3>
-          <p>GAN + diffusion architecture (WSFN + SCN + DIMD discriminator) for restoration of temple murals from Tamil Nadu. Addresses colour bias while preserving artistic integrity — evaluated on custom datasets of endangered cultural artefacts.</p>
-        </div>
-
-        <div class="research-card secondary">
-          <span class="card-tag">Applied Research</span>
-          <h3>Sign Language Recognition</h3>
-          <p>Morpho-syntactic analysis pipeline translating Tamil sentences to American Sign Language gloss via neural machine translation and motion graphs, broadening accessibility for regional-language users.</p>
-        </div>
-
-        <div class="research-card secondary">
-          <span class="card-tag">Applied Research</span>
-          <h3>Multi-LLM Automated Essay Scoring</h3>
-          <p>Multi-LLM pipeline for rubric generation and self-reflective grading that adapts to question-response variability, addressing the limitations of fixed-rubric approaches in AI-based education assessment.</p>
-        </div>
+    <div class="themes">
+      <div class="theme t1 fade">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v9c0 9-6 15-13 18C13 33 7 27 7 18V9z" fill="none" stroke="#1f5f8b" stroke-width="2"/><path d="M13 22l5-5 4 4 6-7" fill="none" stroke="#a4532a" stroke-width="2"/></svg>
+        <div class="num">01</div>
+        <h3>AI security and safety</h3>
+        <p>Whether the models and AI-safety tools that teams download and deploy can be trusted, and how attackers can hide behaviour inside them.</p>
+        <ul><li>Backdoors in the AI supply chain</li><li>Hidden loyalties and red-teaming</li><li>Audits, activation probes and attestation</li></ul>
       </div>
-
-      <!-- Future Research -->
-      <div class="future-research">
-        <h3>Future Research Directions</h3>
-        <div class="future-grid">
-          <div class="future-item">
-            <span class="future-num">01</span>
-            <div>
-              <h4>Explainable Intrusion Detection (XIDS)</h4>
-              <p>Evolving WIDS into a fully explainable IDS that articulates classification rationale per flagged traffic instance. The natural convergence of both primary research threads.</p>
-            </div>
-          </div>
-          <div class="future-item">
-            <span class="future-num">02</span>
-            <div>
-              <h4>Formal Causal Multimodal AI</h4>
-              <p>Advancing from causal-inspired design to formally identified causal effects via structural causal models and backdoor-criterion-admissible DAGs. Target: NeurIPS, ICML, IEEE TPAMI.</p>
-            </div>
-          </div>
-          <div class="future-item">
-            <span class="future-num">03</span>
-            <div>
-              <h4>Neurological Condition Screening</h4>
-              <p>Extending the physiological concept-bottleneck pipeline to ADHD, autism, and PTSD screening via the RIKEN Brain Science Institute collaboration. Target: IEEE JBHI, Nature Machine Intelligence.</p>
-            </div>
-          </div>
-        </div>
+      <div class="theme t3 fade">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32h28M6 32V8" stroke="#2e6b48" stroke-width="2" fill="none"/><path d="M10 26l7-8 6 5 9-12" stroke="#2e6b48" stroke-width="2" fill="none"/><circle cx="32" cy="11" r="3" fill="none" stroke="#a4532a" stroke-width="2"/></svg>
+        <div class="num">02</div>
+        <h3>Evaluation validity</h3>
+        <p>When the numbers we use to judge AI systems (LLM-as-judge scores, interpretability scores, benchmark metrics) can and cannot be trusted.</p>
+        <ul><li>LLM-as-judge with matched pairs and blind ratings</li><li>Interpretability scores vs human understanding</li><li>Bounds from baselines and distribution shift</li></ul>
       </div>
-
-      <!-- Collaborations -->
-      <div class="collab-bar">
-        <span class="collab-label">International Collaborations</span>
-        <div class="collabs">
-          <span>Shantou University, China</span>
-          <span>RIKEN Brain Science Institute, Japan</span>
-          <span>Zebra Technologies</span>
-          <span>SRM University</span>
-        </div>
+      <div class="theme t2 fade">
+        <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="12" height="12" rx="2" fill="none" stroke="#a4532a" stroke-width="2"/><rect x="23" y="6" width="12" height="12" rx="2" fill="none" stroke="#a4532a" stroke-width="2"/><rect x="14" y="24" width="12" height="12" rx="2" fill="none" stroke="#a4532a" stroke-width="2"/><path d="M11 18v3h9v3M29 18v3h-9" fill="none" stroke="#1f5f8b" stroke-width="2"/></svg>
+        <div class="num">03</div>
+        <h3>Detection reliability</h3>
+        <p>How security detection rules drift over years of maintenance, and how that drift becomes something an attacker can read and exploit.</p>
+        <ul><li>Longitudinal mining of rule repositories</li><li>Evasion surfaces from false-positive tuning</li><li>Coordinated disclosure to maintainers</li></ul>
       </div>
     </div>
-  </section>
 
-  <!-- PUBLICATIONS -->
-  <section class="section section-dark" id="publications">
-    <div class="container">
-      <p class="section-eyebrow">Publications</p>
-      <h2 class="section-title">Research Output</h2>
+    <div style="margin-top:56px">
+      <div class="kicker">Selected projects</div>
+      <h3 style="font-size:24px">Current work across the three themes</h3>
+    </div>
+    <div class="projects">
+      <div class="proj p1 fade"><div class="ptag">AI security</div><h3>Faithful Until Triggered</h3><p>Audits 1,003 Hugging Face safety-classifier repositories across 13 families (only 46 vendor-published) and shows backdoors that pass standard evaluations.</p><span class="tag rev">Submitted · TMLR</span></div>
+      <div class="proj p1 fade"><div class="ptag">AI security · red-teaming</div><h3>Detecting serve-time secret loyalties</h3><p>Builds loyal model variants and matched controls to test whether audits, activation probes and attestation catch loyalties hidden in a model's context. AI Safety Camp 2027.</p><span class="tag mr">Starting Jan 2027</span></div>
+      <div class="proj p3 fade"><div class="ptag">Evaluation validity</div><h3>When are LLM-as-judge scores valid?</h3><p>Tests whether evaluator models are robust and context-aware, using matched pairs and blind human ratings. With B-Side Labs.</p><span class="tag rev">Ongoing</span></div>
+      <div class="proj p3 fade"><div class="ptag">Evaluation validity · interpretability</div><h3>Do auto-interp scores reflect human understanding?</h3><p>Checks whether automated interpretability scores agree with what people actually understand about a model's features.</p><span class="tag pub">In preparation</span></div>
+      <div class="proj p3 fade"><div class="ptag">Evaluation validity</div><h3>Robust to which shift?</h3><p>Shows that adaptive distribution shifts break mechanism-based methods for predicting when a model is correct.</p><span class="tag pub">In preparation</span></div>
+      <div class="proj p3 fade"><div class="ptag">Evaluation validity</div><h3>Evaluating systems that must decide early</h3><p>A bound from baselines that read nothing, exposing how early-decision benchmarks can overstate performance.</p><span class="tag rev">Under review · Pattern Recognition</span></div>
+      <div class="proj p4 fade"><div class="ptag">Trustworthy multimodal AI</div><h3>Explainable deception detection</h3><p>Multimodal behavioural reasoning that stays explainable without losing accuracy.</p><span class="tag acc">Published · IEEE Access</span></div>
+      <div class="proj p4 fade"><div class="ptag">Trustworthy multimodal AI</div><h3>Seeing is not selecting</h3><p>Measures how well a webcam-only gaze aid actually supports communication for people who rely on it.</p><span class="tag rev">Under review · UAIS</span></div>
+    </div>
 
-      <div class="pub-group">
-        <h3 class="pub-group-title">Under Review</h3>
-        <div class="pub-item featured">
-          <div class="pub-badge">Major Revision</div>
-          <p class="pub-title">Trustworthy Multimodal Behavioural Reasoning for Explainable Deception Detection</p>
-          <p class="pub-meta">Dhananjeyan, S. (2025). <em>The Visual Computer</em>, Springer.</p>
-          <p class="pub-note">ROC-AUC 0.94±0.008 · PR-AUC 0.92±0.009 · R²=0.83</p>
-          <a href="https://github.com/sudaroli1/Deception-Detection" target="_blank" class="pub-link">↗ Code</a>
-        </div>
+    <div style="margin-top:56px">
+      <div class="kicker">In depth</div>
+      <h3 style="font-size:24px">The detection-rule programme: measure, exploit, disclose</h3>
+    </div>
+    <div class="pipeline p3col">
+      <div class="step fade"><span class="dot">1</span><span class="stage">Measure</span>
+        <h3>The Exclusion Ratchet</h3>
+        <p class="q">Do false-positive exclusions in detection rules ever get removed?</p>
+        <p class="find">Nine years and <span class="metric">8,234 revisions</span> of SigmaHQ show suppression accumulates and persists. Classifier precision <span class="metric">0.83</span>, recall <span class="metric">0.91</span>. Minor revision, Computers &amp; Security.</p>
       </div>
-
-      <div class="pub-group">
-        <h3 class="pub-group-title">Refereed Journal Articles</h3>
-
-        <div class="pub-item">
-          <p class="pub-year">2023</p>
-          <div>
-            <p class="pub-title">Adversarial Sample Generation using EJSMA and Classification for IEEE 802.11 using DDPG</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Ganapathy, S. <em>International Journal on Recent and Innovation Trends in Computing and Communication</em>, 11(8), 204–216.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2022</p>
-          <div>
-            <p class="pub-title">Multistage Ensembled Classifier for Wireless Intrusion Detection System</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Ganapathy, S. <em>Wireless Personal Communications</em>, 122(1), 645–668. Springer.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2021</p>
-          <div>
-            <p class="pub-title">Low-Cost Covid-19 Preliminary Diagnosis Utilizing Cough Samples and Deep Learning Approaches</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Sneha, M. <em>Alexandria Engineering Journal</em>, 60(1), 549–557. Elsevier.</p>
-            <a href="https://doi.org/10.1016/j.aej.2020.09.013" target="_blank" class="pub-link">↗ DOI</a>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2019</p>
-          <div>
-            <p class="pub-title">Feature Reduction using LASSO Hybrid Algorithm in Wireless Intrusion Detection System</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Ganapathy, S. <em>International Journal of Innovative Technology and Exploring Engineering</em>, 8, 1476–1483.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2018</p>
-          <div>
-            <p class="pub-title">Machine Learning Approach to Combat False Alarms in Wireless Intrusion Detection System</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Ganapathy, S. <em>Computer and Information Science</em>, 11(3), 67–81.</p>
-          </div>
-        </div>
+      <div class="step fade"><span class="dot">2</span><span class="stage">Exploit</span>
+        <h3>Tuned to Fail</h3>
+        <p class="q">Can an attacker use that accumulated tuning?</p>
+        <p class="find">False-positive tuning builds a growing evasion surface that can be read straight from public rules. Under review, Computers &amp; Security.</p>
       </div>
-
-      <div class="pub-group">
-        <h3 class="pub-group-title">Book Chapters & Conference Proceedings</h3>
-
-        <div class="pub-item">
-          <p class="pub-year">2021</p>
-          <div>
-            <p class="pub-title">Cloud Execution Model to Attain Quality for Non-Functional Testing</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Sneha, D. M. In <em>Cloud Reliability Engineering</em> (pp. 275–296). CRC Press.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2021</p>
-          <div>
-            <p class="pub-title">ECM Fuzzy Deduction Rules in DDoS Assaults for WLAN 802.11</p>
-            <p class="pub-meta">Vijayakumar, D. S., & Ganapathy, S. In <em>Congress on Intelligent Systems: CIS 2020</em> (Vol. 2, pp. 189–208). Springer Singapore.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2021</p>
-          <div>
-            <p class="pub-title">Social Media Content Analysis: Machine Learning</p>
-            <p class="pub-meta">Vijayakumar, D. S., Senbagavalli, M., Thangaraju, J., & Sathiyamoorthi, V. In <em>Challenges and Applications of Data Analytics in Social Perspectives</em> (pp. 156–174). IGI Global.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2020</p>
-          <div>
-            <p class="pub-title">Digital Twin in Consumer Choice Modeling</p>
-            <p class="pub-meta">Vijayakumar, D. S. In <em>Advances in Computers</em> (Vol. 117, pp. 265–284). Elsevier.</p>
-          </div>
-        </div>
-
-        <div class="pub-item">
-          <p class="pub-year">2020</p>
-          <div>
-            <p class="pub-title">Relative Analysis on Algorithms and Applications of Deep Learning</p>
-            <p class="pub-meta">Senbagavalli, M., Sathiyamoorthi, V., & Vijayakumar, D. S. In <em>Handbook of Research on Applications and Implementations of Machine Learning Techniques</em> (pp. 263–288). IGI Global.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="peer-review-bar">
-        <span>Peer Reviewer:</span>
-        <span>Alexandria Engineering Journal (Elsevier)</span>
-        <span>·</span>
-        <span>Wireless Personal Communications (Springer)</span>
-        <span>·</span>
-        <span>IEEE Access</span>
+      <div class="step s4 fade"><span class="dot">3</span><span class="stage">Disclose</span>
+        <h3>SigmaHQ fix</h3>
+        <p class="q">Does it matter in practice?</p>
+        <p class="find">Coordinated disclosure led the maintainers to <span class="metric">confirm and patch a gap in two shipping rules</span>.</p>
       </div>
     </div>
-  </section>
+    <p class="arrow" style="margin-top:20px">Code and data are released with each study.</p>
+  </div>
+</section>
 
-  <!-- TEACHING -->
-  <section class="section" id="teaching">
-    <div class="container">
-      <p class="section-eyebrow">Teaching</p>
-      <h2 class="section-title">19 Years in the Classroom</h2>
-      <p class="section-intro">From TCS infrastructure to corporate training to university lecture halls — my teaching has always been driven by the conviction that only a good researcher can be a truly good teacher.</p>
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="sub">Full list on <a href="https://orcid.org/0000-0001-8270-6223" target="_blank" rel="noopener">ORCID</a>. Publications from 2018 to 2023 appear under the name Vijayakumar, D. S.</p>
 
-      <div class="teaching-philosophy">
-        <blockquote>
-          "I approach each course as a phoenix approaches renewal — with fresh enthusiasm and the recognition that both teacher and student are engaged in a shared process of learning from failure and growth."
-        </blockquote>
+    <div class="pubgroup fade">
+      <h3>Research programme: under review and preprints</h3>
+      <div class="pub"><div><div class="t">The Exclusion Ratchet: False-positive suppression accumulates and persists in detection rule repositories</div><div class="m">Dhananjeyan, S. · <em>Computers &amp; Security</em> · <a href="https://arxiv.org/abs/2608.31062" target="_blank" rel="noopener">arXiv:2608.31062</a></div></div><span class="tag mr">Minor revision</span></div>
+      <div class="pub"><div><div class="t">Tuned to Fail: False-positive tuning builds a growing, attacker-readable evasion surface in public detection rules</div><div class="m">Dhananjeyan, S. · <em>Computers &amp; Security</em></div></div><span class="tag rev">Under review</span></div>
+      <div class="pub"><div><div class="t">Faithful Until Triggered: Measuring and backdooring the open safety-classifier supply chain</div><div class="m">Dhananjeyan, S. · <em>Transactions on Machine Learning Research (TMLR)</em></div></div><span class="tag rev">Submitted</span></div>
+      <div class="pub"><div><div class="t">Evaluating systems that must decide early: A bound from baselines that read nothing</div><div class="m">Dhananjeyan, S., et al. · <em>Pattern Recognition</em> (Elsevier)</div></div><span class="tag rev">Under review</span></div>
+      <div class="pub"><div><div class="t">Seeing is not selecting: Measuring a webcam-only gaze communication aid</div><div class="m">Dhananjeyan, S., et al. · <em>Universal Access in the Information Society</em> (Springer)</div></div><span class="tag rev">Under review</span></div>
+    </div>
+
+    <div class="pubgroup fade">
+      <h3>Peer-reviewed journal articles</h3>
+      <div class="pub"><div><div class="t"><a href="https://doi.org/10.1109/ACCESS.2026.3739096" target="_blank" rel="noopener" style="color:inherit">Trustworthy multimodal behavioural reasoning for explainable deception detection</a></div><div class="m">Dhananjeyan, S. · <em>IEEE Access</em>, 14, 165942–165975, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3739096" target="_blank" rel="noopener">DOI</a> · <a href="https://github.com/sudaroli1/Deception-Detection" target="_blank" rel="noopener">Code</a></div></div><span class="tag acc">2026</span></div>
+      <div class="pub"><div><div class="t">Adversarial sample generation using EJSMA and classification for IEEE 802.11 using DDPG</div><div class="m">Vijayakumar, D. S., &amp; Ganapathy, S. · <em>IJRITCC</em>, 11(8), 204–216, 2023</div></div><span class="tag pub">2023</span></div>
+      <div class="pub"><div><div class="t">Low-cost COVID-19 preliminary diagnosis utilizing cough samples and deep learning</div><div class="m">Vijayakumar, D. S., &amp; Sneha, M. · <em>Alexandria Engineering Journal</em>, 60(1), 549–557, 2021 · <a href="https://doi.org/10.1016/j.aej.2020.09.013" target="_blank" rel="noopener">DOI</a></div></div><span class="tag pub">2021</span></div>
+      <div class="pub"><div><div class="t">Feature reduction using LASSO hybrid algorithm in wireless intrusion detection system</div><div class="m">Vijayakumar, D. S., &amp; Ganapathy, S. · <em>IJITEE</em>, 8, 1476–1483, 2019 · <a href="https://github.com/sudaroli1/Feature-Reduction-AWID-" target="_blank" rel="noopener">Code</a></div></div><span class="tag pub">2019</span></div>
+      <div class="pub"><div><div class="t">Machine learning approach to combat false alarms in wireless intrusion detection system</div><div class="m">Vijayakumar, D. S., &amp; Ganapathy, S. · <em>Computer and Information Science</em>, 11(3), 67–81, 2018</div></div><span class="tag pub">2018</span></div>
+    </div>
+
+    <div class="pubgroup fade">
+      <h3>Conference papers</h3>
+      <div class="pub"><div><div class="t">CoordAttn-GAN: Coordinate attention conditional GAN with a U-Net discriminator for historic mural inpainting and physical restoration guidance</div><div class="m"><em>CVIP 2026</em>, Springer CCIS · proceedings forthcoming</div></div><span class="tag acc">Presented</span></div>
+      <div class="pub"><div><div class="t">Predictive digital twin model for accounting and achieving minimal carbon emission for urban residential buildings</div><div class="m"><em>CODE AI 2026</em>, Manipal Institute of Technology Bengaluru with National Tsing Hua University</div></div><span class="tag acc">Presented</span></div>
+      <div class="pub"><div><div class="t">ECM fuzzy deduction rules in DDoS assaults for WLAN 802.11</div><div class="m"><em>Congress on Intelligent Systems (CIS 2020)</em>, Springer, 2021</div></div><span class="tag pub">2021</span></div>
+    </div>
+
+    <div class="pubgroup fade">
+      <h3>Book chapters</h3>
+      <div class="pub"><div><div class="t">Cloud execution model to attain quality for non-functional testing</div><div class="m">In <em>Cloud Reliability Engineering</em>, CRC Press, 2021</div></div><span class="tag pub">2021</span></div>
+      <div class="pub"><div><div class="t">Digital twin in consumer choice modeling</div><div class="m">In <em>Advances in Computers</em>, Vol. 117, Elsevier, 2020</div></div><span class="tag pub">2020</span></div>
+      <p class="note">Further chapters with IGI Global (2020–2021) are listed on ORCID.</p>
+    </div>
+
+    <div class="pubgroup" style="margin-bottom:0">
+      <h3>In preparation</h3>
+      <div class="pub"><div><div class="t">Robust to which shift? Adaptive distribution shifts break mechanism-based correctness prediction</div></div></div>
+      <div class="pub"><div><div class="t">Do auto-interp scores reflect human understanding?</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <h2>Disclosure and patent</h2>
+    <p class="sub">Research that has reached practice.</p>
+    <div class="two">
+      <div class="box fade">
+        <div class="label">Coordinated disclosure · December 2026</div>
+        <h3>SigmaHQ</h3>
+        <p>Reported a detection-bypass pattern in public detection-rule exclusions, measured across the rule corpus and validated end-to-end in a benign, network-isolated lab. The maintainers reviewed the report and confirmed and patched a detection logic gap in two shipping rules; consistent with the project's policy that public rules are detection content rather than a security boundary, the report was handled as a rule-maintenance fix rather than a published advisory. Role: reporter.</p>
       </div>
-
-      <div class="teaching-grid">
-        <div class="teaching-col">
-          <h3>Undergraduate Courses</h3>
-          <ul class="course-list">
-            <li>Introductory Computing &amp; Algorithms</li>
-            <li>Computer Networks &amp; Variants</li>
-            <li>Cyber Attacks &amp; Intrusion Detection</li>
-            <li>Data Science &amp; Big Data Analytics</li>
-            <li>Database Management Systems</li>
-            <li>Digital Forensics &amp; Cybercrime</li>
-            <li>Software Testing</li>
-            <li>Full Stack Web Development</li>
-          </ul>
-        </div>
-        <div class="teaching-col">
-          <h3>Postgraduate Courses</h3>
-          <ul class="course-list">
-            <li>Advanced Machine Learning &amp; Deep Learning</li>
-            <li>Explainable Artificial Intelligence</li>
-            <li>Multimodal Data Analysis &amp; Computer Vision</li>
-            <li>Wireless Network Security</li>
-            <li>Adversarial Machine Learning</li>
-            <li>Big Data Platforms (Hadoop, Spark, Tableau)</li>
-            <li>Cloud Computing</li>
-            <li>Digital Twins &amp; Intelligent Systems</li>
-          </ul>
-        </div>
-        <div class="teaching-col">
-          <h3>Teaching Principles</h3>
-          <ul class="course-list principles">
-            <li><strong>Respect over fear</strong> — mutual understanding, not hierarchy</li>
-            <li><strong>Mistakes as method</strong> — errors modelled openly as learning moments</li>
-            <li><strong>Research-integrated teaching</strong> — students encounter the frontier, not just history</li>
-            <li><strong>Active learning</strong> — problem-first, then theory</li>
-            <li><strong>Continuous assessment</strong> — weekly evaluations, not just terminal exams</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Timeline -->
-      <div class="experience-section">
-        <h3>Academic &amp; Professional Journey</h3>
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-year">2025–Present</span>
-            <div class="tl-content">
-              <h4>Associate Professor</h4>
-              <p>T John Institute of Technology, Bengaluru · Leading research in Trustworthy AI, Explainable Multimodal Learning, and Wireless Network Security.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">2021–2025</span>
-            <div class="tl-content">
-              <h4>Educational Consultant &amp; Senior Mentor</h4>
-              <p>Data Trained | Super Teacher · Mentored university students for thesis writing; 60% increase in national CS competition participation. Co-authored "Master Coder" textbook.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">2019–2021</span>
-            <div class="tl-content">
-              <h4>Assistant Professor</h4>
-              <p>PES University, Bengaluru · UG/PG courses in Big Data, Computer Networks, ML; guided two project teams to peer-reviewed publication.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">2015–2019</span>
-            <div class="tl-content">
-              <h4>Assistant Professor</h4>
-              <p>Alliance University, Bengaluru · Curriculum in emerging tech; student collaborations with Shanghai University and RIKEN Institute; first departmental cybersecurity workshop.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">2012–2015</span>
-            <div class="tl-content">
-              <h4>Corporate Trainer</h4>
-              <p>Banyan Soft · CCNA, cybersecurity, and enterprise software training to 50–200 professionals at Tech Mahindra and Tata Elxsi.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">2005–2009</span>
-            <div class="tl-content">
-              <h4>Assistant Systems Engineer</h4>
-              <p>Tata Consultancy Services · Developed and maintained Xerox DocuShare enterprise document management repository.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Talks -->
-      <div class="talks-section">
-        <h3>Invited Talks &amp; Keynotes</h3>
-        <div class="talks-grid">
-          <div class="talk-item">
-            <span class="talk-year">2024</span>
-            <div>
-              <p class="talk-title">Keynote Speaker</p>
-              <p class="talk-venue">International Conference on Intellectual Research in Science, Engineering and Management · St. Joseph College of Engineering</p>
-            </div>
-          </div>
-          <div class="talk-item">
-            <span class="talk-year">2023</span>
-            <div>
-              <p class="talk-title">FDP: Digital Twin in Fashion and Demand Forecasting</p>
-              <p class="talk-venue">Sona College of Engineering, Salem</p>
-            </div>
-          </div>
-          <div class="talk-item">
-            <span class="talk-year">2023</span>
-            <div>
-              <p class="talk-title">FDP: Deep Learning — Architectures and Applications</p>
-              <p class="talk-venue">Sanskruti College of Engineering, Puttaparthi</p>
-            </div>
-          </div>
-          <div class="talk-item">
-            <span class="talk-year">2022</span>
-            <div>
-              <p class="talk-title">FDP: E-Waste Management using Digital Twin Modelling</p>
-              <p class="talk-venue">D.Y. Patil University, Pune</p>
-            </div>
-          </div>
-        </div>
+      <div class="box fade">
+        <div class="label">Patent application · October 2026</div>
+        <h3>Admissibility-gated, sealed delivery of material models to a simulation solver</h3>
+        <p>Indian patent application No. 202641121419, filed 9 October 2026. Applicant: IIT Madras. Role: named inventor.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SKILLS + AWARDS -->
-  <section class="section section-accent" id="skills">
-    <div class="container">
-      <div class="skills-awards-grid">
-        <div>
-          <p class="section-eyebrow">Technical Skills</p>
-          <div class="skill-groups">
-            <div class="skill-group">
-              <h4>AI / Deep Learning</h4>
-              <div class="skill-tags">
-                <span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span>
-                <span>Hugging Face</span><span>MNE-Python</span><span>SHAP</span>
-                <span>MediaPipe</span><span>Librosa</span><span>OpenCV</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h4>Big Data &amp; Cloud</h4>
-              <div class="skill-tags">
-                <span>Apache Hadoop</span><span>Spark</span><span>Hive</span>
-                <span>Kafka</span><span>Tableau</span><span>AWS</span>
-                <span>Snowflake</span><span>Delta Lakes</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h4>Security &amp; Networks</h4>
-              <div class="skill-tags">
-                <span>Wireshark</span><span>CCNA</span><span>Network Forensics</span>
-                <span>Ethical Hacking</span><span>Wireless Protocols</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h4>Research Ops</h4>
-              <div class="skill-tags">
-                <span>Git</span><span>Zenodo</span><span>CITATION.cff</span>
-                <span>TensorBoard</span><span>Conda</span><span>JIRA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <p class="section-eyebrow">Recognition</p>
-          <div class="awards-list">
-            <div class="award-item">
-              <span class="award-year">2024</span>
-              <p>Keynote Speaker — International Conference on Research in Science, Engineering and Management</p>
-            </div>
-            <div class="award-item">
-              <span class="award-year">2020</span>
-              <p>Best Research Award Nomination — Science Father, India</p>
-            </div>
-            <div class="award-item">
-              <span class="award-year">2020</span>
-              <p>"Fast Tracker" Award — Recognition for exceptional research productivity</p>
-            </div>
-            <div class="award-item">
-              <span class="award-year">2020</span>
-              <p>"Let's Clone You" — Peer-recognised for innovative teaching</p>
-            </div>
-            <div class="award-item">
-              <span class="award-year">2013</span>
-              <p>Department Topper — M.Tech, Visvesvaraya Technological University</p>
-            </div>
-            <div class="award-item">
-              <span class="award-year">2005</span>
-              <p>Best Student of the Year — B.E., Anna University</p>
-            </div>
-          </div>
-          <div class="memberships">
-            <span>IEEE Member</span>
-            <span>ACM Member</span>
-          </div>
-        </div>
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Research roles first; teaching and industry below.</p>
+    <ul class="tl">
+      <li><div class="when">Jan – Apr 2027</div><div><div class="what">Red-Team Researcher, AI Safety Camp 2027 (remote)</div><div class="where">Project 14: Cross-Channel Detection of Serve-Time Secret Loyalties. Designing loyal variants and matched controls to test whether audits, activation probes and attestation detect hidden loyalties in a model's context.</div></div></li>
+      <li><div class="when">Jul 2026 – present</div><div><div class="what">Research Collaborator, B-Side Labs</div><div class="where">Leading research on how detection and AI-safety systems degrade; measuring when LLM-as-judge scores are valid, using matched pairs and blind human ratings; building an open-source auditor for detection-rule repositories.</div></div></li>
+      <li><div class="when">2021 – 2025</div><div><div class="what">Educational Consultant and Senior Mentor, Data Trained / Super Teacher</div><div class="where">Mentored students through to peer-reviewed publication; co-authored the Master Coder computer-science textbook.</div></div></li>
+      <li><div class="when">2009 – 2026</div><div><div class="what">Academic appointments, Bengaluru</div><div class="where">Associate Professor, T. John Institute of Technology (2025–26) · Assistant Professor, PES University (2019–21) and Alliance University (2015–19), designing the first network-security and digital-forensics courses · Lecturer (2009–12).</div></div></li>
+      <li><div class="when">2012 – 2015</div><div><div class="what">Corporate Security Trainer, Banyan Soft</div><div class="where">CCNA and cyber-security training for cohorts of 50–200 engineers at Tech Mahindra and Tata Elxsi.</div></div></li>
+      <li><div class="when">2005 – 2009</div><div><div class="what">Assistant Systems Engineer, Tata Consultancy Services</div><div class="where">Enterprise security services on the Symantec product line for global clients.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li><strong>PhD</strong>, Computer Science and Engineering, VIT Chennai, 2025</li>
+          <li><strong>M.Tech</strong>, Digital Communication and Networking, VTU, 2013 (Distinction)</li>
+          <li><strong>B.E.</strong>, Computer Science and Engineering, Anna University, 2005</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talks</h3>
+        <ul>
+          <li>Workshop, “How to Identify and Verify AI Deepfakes”, CoLoG Africa, 2026</li>
+          <li>Expert session, “Advanced ML and Explainable AI for Trustworthy Intelligent Systems”, CGC University, 2026</li>
+          <li>Keynote, ICIRSEM 2024</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Service and training</h3>
+        <ul>
+          <li>Reviewer: IEEE Access · Alexandria Engineering Journal · Wireless Personal Communications</li>
+          <li>Member: IEEE · ACM</li>
+          <li>BlueDot Technical AI Safety (2026) · CCNA</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container">
-      <p class="section-eyebrow">Contact</p>
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="section-intro">Open to research collaborations, postdoctoral opportunities, and invited talks in Trustworthy AI, Multimodal Learning, and Network Security.</p>
-      <div class="contact-grid">
-        <a href="mailto:oli.sudar@gmail.com" class="contact-card">
-          <span class="contact-icon">✉</span>
-          <span class="contact-label">Email</span>
-          <span class="contact-value">oli.sudar@gmail.com</span>
-        </a>
-        <a href="https://github.com/sudaroli1" target="_blank" class="contact-card">
-          <span class="contact-icon">⌥</span>
-          <span class="contact-label">GitHub</span>
-          <span class="contact-value">sudaroli1</span>
-        </a>
-        <a href="https://orcid.org/0000-0001-8270-6223" target="_blank" class="contact-card">
-          <span class="contact-icon">○</span>
-          <span class="contact-label">ORCID</span>
-          <span class="contact-value">0000-0001-8270-6223</span>
-        </a>
-        <div class="contact-card">
-          <span class="contact-icon">◎</span>
-          <span class="contact-label">Location</span>
-          <span class="contact-value">Bengaluru, India</span>
-        </div>
-      </div>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub" style="margin:0 auto">I welcome conversations about postdoctoral positions, research collaborations and AI-security work.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:oli.sudar@gmail.com">oli.sudar@gmail.com</a>
+      <a class="btn" href="Sudaroli_Dhananjeyan_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/sudaroli-dhananjeyan/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="footer">
-    <p>© 2025 Sudaroli Dhananjeyan · Ph.D., VIT University · Associate Professor, T John Institute of Technology</p>
-    <p class="footer-sub">Built with GitHub Pages</p>
-  </footer>
-
-  <script src="script.js"></script>
+<footer>© 2026 Sudaroli Dhananjeyan · Bengaluru, India</footer>
+<script>
+(function(){var els=document.querySelectorAll('.fade');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </body>
 </html>
